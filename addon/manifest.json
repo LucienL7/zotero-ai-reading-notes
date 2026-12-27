@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AI 阅读笔记 · Better Notes",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "读取当前 Better Notes 模板，使用自定义 AI 服务填充文献阅读笔记。",
   "author": "AI Reading Notes contributors",
   "applications": {

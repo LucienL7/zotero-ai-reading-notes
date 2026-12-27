@@ -279,6 +279,13 @@ function init() {
     $("reading").hidden=true;$("generation").hidden=true;$("settingsPanel").hidden=false;
     $("paper").textContent="全局设置仅需配置一次，之后直接从文献生成。";
     syncConsent(true);modelLabel();
+    $("endpoint").addEventListener("input",()=>{
+      endpointLoaded="";
+      $("key").value="";
+      $("remember").checked=false;
+      $("approved").checked=false;
+      modelItems=[];modelListEndpoint="";modelContext=0;showModelMenu(false);
+    });
   }
   else{
     $("paper").textContent=bridge.item.title;

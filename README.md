@@ -1,5 +1,7 @@
 # AI Reading Notes for Better Notes
 
+[English](README.en.md) · [测试、许可与发布说明](RELEASE.md)
+
 一个专注于文献阅读笔记的 Zotero 插件。它不维护另一套模板，不同步到 Obsidian，也不会修改原来的 Better Notes 模板。
 
 ## 支持的功能 / Features
@@ -47,21 +49,19 @@
 - 只读取 PDF 文本层和可提取的图注/表格文字，不分析图片视觉信息，不自带 OCR。扫描 PDF 需 OCR。分段摘要可能遗漏信息；核对原文尤其是数值、图表、引用、推断和研究连接。
 - 不修改原模板、现有文献、手写笔记或其他插件。新的 AI 笔记只在用户点击保存时创建。
 - 网络调用只支持 HTTPS 或 localhost HTTP，不跟随重定向。模型返回内容仅作为文本写入。
-- 无遥测、无收费功能。Zotero 安装清单需要 HTTPS 更新地址；测试版使用保留的 .invalid 域名占位，不提供自动更新。正式发布时更换为维护者控制的 HTTPS 发布地址。
+- 无遥测、无收费功能。Zotero 安装清单需要 HTTPS 更新地址；测试版使用保留的 .invalid 域名占位，不提供自动更新。正式构建由 release.py 写入 GitHub 更新地址，旧版需手动升级一次。
 
 ## Development
 
 Source layout: `addon/` is the runtime extension, `tests/` is generic test data and mocked UI. Runtime uses no npm dependencies. The source package includes neither personal templates nor credentials, PDF files, notes or research data.
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm test
 python build.py
 ```
 
 The tests use Node.js and jsdom, mock the Zotero/Better Notes APIs, model discovery and the model replies; they do not send external requests. `build.py` generates the XPI in the project directory. For real compatibility testing use a separate Zotero test profile before installing into a production library.
-
-Before public release, verify the plugin in a Zotero 11 test profile, test the actual API endpoint, test multiple formats/templates, and choose a license. MIT is a practical choice for a small standalone project if the maintainer wants permissive reuse, but no license is selected or public repository created by this prototype.
 
 ## Sources / 参考
 

@@ -31,5 +31,11 @@ const wait=async(cond)=>{for(let i=0;i<100;i++){if(cond())return;await new Promi
  $('model').value='other-model';$('model').dispatchEvent(new w.Event('input'));assert.equal($('approved').checked,false);
  $('saveCfg').click();await wait(()=>saved.model==='other-model');assert.equal(saved.approvedEndpoint,'');assert.equal(saved.approvedModel,'');
  console.log('PASS: global-only settings, model GET list, explicit approval scoped to endpoint + model, manual fallback, no paper sent by test.');
+ $('endpoint').value='https://new.example/v1';
+ $('endpoint').dispatchEvent(new w.Event('input'));
+ assert.equal($('key').value,'');
+ assert.equal($('remember').checked,false);
+ assert.equal($('approved').checked,false);
+ console.log('PASS: editing the endpoint clears credentials before blur.');
  dom.window.close();
 })().catch(e=>{console.error(e);dom.window.close();process.exitCode=1});
