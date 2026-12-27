@@ -1,5 +1,7 @@
 # AI Reading Notes for Better Notes
 
+Licensed under [AGPL-3.0-only](LICENSE), version 3 only.
+
 [简体中文](README.md) · [Checks and release procedure](RELEASE.md)
 
 Create a child note from a Zotero attachment using your current Better Notes item template. This independent extension requires a compatible Chat Completions service. API usage may incur charges.

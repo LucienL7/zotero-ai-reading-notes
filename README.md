@@ -1,5 +1,7 @@
 # AI Reading Notes for Better Notes
 
+本项目采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。
+
 [English](README.en.md) · [测试、许可与发布说明](RELEASE.md)
 
 一个专注于文献阅读笔记的 Zotero 插件。它不维护另一套模板，不同步到 Obsidian，也不会修改原来的 Better Notes 模板。

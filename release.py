@@ -26,6 +26,7 @@ files = ["bootstrap.js","manifest.json","content/core.js","content/icon.svg",
          "content/workbench.css","content/workbench.js","content/workbench.xhtml"]
 z["update_url"] = base+"latest/download/updates.json"
 with zipfile.ZipFile(xpi,"w",zipfile.ZIP_DEFLATED) as archive:
+    archive.write(root/"LICENSE", "LICENSE")
     for name in files:
         data = (root/"addon"/name).read_bytes()
         if name == "manifest.json":

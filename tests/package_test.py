@@ -18,6 +18,7 @@ class Packaging(unittest.TestCase):
         self.assertEqual(entry["update_link"],base+"download/v"+v+"/"+xpi.name)
         self.assertEqual(entry["update_hash"],"sha256:"+hashlib.sha256(xpi.read_bytes()).hexdigest())
         with zipfile.ZipFile(xpi) as pkg, zipfile.ZipFile(root/xpi.name) as local:
+            self.assertEqual(pkg.read("LICENSE"),(root/"LICENSE").read_bytes())
             self.assertEqual(set(pkg.namelist()),set(local.namelist()))
             self.assertEqual(json.loads(local.read("manifest.json")),manifest)
             z["update_url"] = base+"latest/download/updates.json"

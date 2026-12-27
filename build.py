@@ -10,6 +10,7 @@ assert zotero["id"] and zotero["update_url"].startswith("https://") and zotero["
 assert zotero["strict_min_version"] == "10.999"
 out = root / f"AI-Reading-Notes-{manifest['version']}.xpi"
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(root/"LICENSE", "LICENSE")
     for path in sorted(addon.rglob("*")):
         if path.is_file():
             z.write(path, path.relative_to(addon).as_posix())

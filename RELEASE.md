@@ -18,7 +18,7 @@
 
 - [Better Notes](https://github.com/windingwind/zotero-better-notes) 标示 AGPL-3.0。插件调用 Zotero.BetterNotes.api.template 的 getTemplateKeys、getTemplateText、runItemTemplate，用户另行安装。XPI 不打包 Better Notes、Awesome GPT 或 npm 依赖。没有发现 Awesome GPT 运行时依赖。接口调用本身不能解决全部许可问题。
 - [Zotero](https://www.zotero.org/) 提供宿主、菜单、PDF 提取及笔记存储。项目独立维护，未获上述项目背书。
-- 公开前建议采用 AGPL-3.0-only，核对作者对图标、模板样例与代码的授权，保留适用的第三方声明。此建议不授予许可。当前未附开源许可证。
+- 本项目采用 [AGPL-3.0-only](LICENSE)。公开前仍需核对图标、模板样例与代码的来源，保留适用的第三方声明。
 
 ## 回归与兼容性
 
