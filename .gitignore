@@ -3,3 +3,4 @@ node_modules/
 *.zip
 tests/private-test.cjs
 .env
+dist/

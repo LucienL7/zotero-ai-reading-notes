@@ -1,6 +1,18 @@
 # AI Reading Notes for Better Notes
 
+本项目采用 [AGPL-3.0-only](LICENSE)，仅限第 3 版。
+
+[English](README.en.md) · [测试、许可与发布说明](RELEASE.md)
+
 一个专注于文献阅读笔记的 Zotero 插件。它不维护另一套模板，不同步到 Obsidian，也不会修改原来的 Better Notes 模板。
+
+## 使用前请读
+
+**请把 AI 笔记当作阅读线索。理解和引用论文时，请以原文为准。**
+
+本插件负责提取 PDF 文本、组织模板中的问题，并将结果填入笔记。自动填写的摘要、分析和评价均由你选择的 AI 模型生成。内容质量取决于模型能力，也会受到文本提取完整性、模板提示和上下文长度的影响。插件不会逐条验证模型的回答。
+
+即使表述流畅、引用具体，AI 也可能遗漏研究条件、误读数据，或把推断写成作者的结论。尤其要注意，当前版本只能读取可提取的文字和图注，无法直接解读图像。**涉及关键论点、实验方法、数据、图表或引文时，请回到原文相应位置，亲自阅读、核对并作出判断。**
 
 ## 支持的功能 / Features
 
@@ -15,11 +27,14 @@
 
 ## 安装 / Install
 
-
 1. 确认已安装并启用 Better Notes，且已有 `[Item]` 模板可正常生成。
-2. Zotero → 工具 (Tools) → 插件 (Plugins) → 齿轮 → Install Plugin From File… → 选中 XPI 文件。必要时重启 Zotero。
-3. 工具 → AI 阅读笔记设置…，填入 API 地址、密钥（如需要），点击选择模型获取服务提供的列表或手动输入模型 ID。阅读数据发送说明并勾选同意，保存设置，然后测试连接。升级旧版仅需首次确认保存一次；更换 API 地址或模型需重新确认。
-4. 右键文献 → AI 生成阅读笔记…；选择本篇 PDF 和模板；有研究背景时勾选确认使用该背景。识别字段或直接生成，不再逐篇弹出网络确认。审核并编辑草稿后，点击保存。
+2. 从 [GitHub Releases](https://github.com/LucienL7/zotero-ai-reading-notes/releases) 下载正式版的 `.xpi` 文件，或使用维护者提供的测试包。
+3. Zotero → 工具 (Tools) → 插件 (Plugins) → 齿轮 → Install Plugin From File… → 选中 XPI 文件。必要时重启 Zotero。
+
+## 首次配置与使用
+
+1. 工具 → AI 阅读笔记设置…，填入 API 地址、密钥（如需要），点击选择模型获取服务提供的列表或手动输入模型 ID。阅读数据发送说明并勾选同意，保存设置，然后测试连接。升级旧版仅需首次确认保存一次；更换 API 地址或模型需重新确认。
+2. 右键文献 → AI 生成阅读笔记…；选择本篇 PDF 和模板；有研究背景时勾选确认使用该背景。识别字段或直接生成，不再逐篇弹出网络确认。审核并编辑草稿后，点击保存。
 
 ### API 配置
 
@@ -46,21 +61,19 @@
 - 只读取 PDF 文本层和可提取的图注/表格文字，不分析图片视觉信息，不自带 OCR。扫描 PDF 需 OCR。分段摘要可能遗漏信息；核对原文尤其是数值、图表、引用、推断和研究连接。
 - 不修改原模板、现有文献、手写笔记或其他插件。新的 AI 笔记只在用户点击保存时创建。
 - 网络调用只支持 HTTPS 或 localhost HTTP，不跟随重定向。模型返回内容仅作为文本写入。
-- 无遥测、无收费功能。Zotero 安装清单需要 HTTPS 更新地址；测试版使用保留的 .invalid 域名占位，不提供自动更新。正式发布时更换为维护者控制的 HTTPS 发布地址。
+- 无遥测、无收费功能。Zotero 安装清单需要 HTTPS 更新地址；测试版使用保留的 .invalid 域名占位，不提供自动更新。正式构建由 release.py 写入 GitHub 更新地址，旧版需手动升级一次。
 
 ## Development
 
 Source layout: `addon/` is the runtime extension, `tests/` is generic test data and mocked UI. Runtime uses no npm dependencies. The source package includes neither personal templates nor credentials, PDF files, notes or research data.
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm test
 python build.py
 ```
 
 The tests use Node.js and jsdom, mock the Zotero/Better Notes APIs, model discovery and the model replies; they do not send external requests. `build.py` generates the XPI in the project directory. For real compatibility testing use a separate Zotero test profile before installing into a production library.
-
-Before public release, verify the plugin in a Zotero 11 test profile, test the actual API endpoint, test multiple formats/templates, and choose a license. MIT is a practical choice for a small standalone project if the maintainer wants permissive reuse, but no license is selected or public repository created by this prototype.
 
 ## Sources / 参考
 
