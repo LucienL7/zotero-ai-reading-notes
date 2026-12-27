@@ -1,0 +1,35 @@
+const fs=require('fs'),assert=require('node:assert/strict'),path=require('path'),{JSDOM}=require('jsdom');
+const dir=path.join(__dirname,'../addon/content');
+const original=fs.readFileSync(path.join(dir,'workbench.xhtml'),'utf8');
+const markup=original.replace(/<\?xml[^>]*\?>/,'').replace(/<window[^>]*>/,'<html><body>').replace(/<\/window>/,'</body></html>').replace(/html:/g,'').replace(/<script[^>]*\/>/g,'').replace(/<(select|div|textarea|p|span|h[12])([^>]*?)\/>/g,'<$1$2></$1>').replace(/<link[^>]*\/>/g,'');
+const dom=new JSDOM(markup,{runScripts:'outside-only',url:'https://test.invalid'}), w=dom.window;
+const $=id=>w.document.getElementById(id);
+let saved={endpoint:'https://example.com/v1/chat/completions',model:'old',language:'简体中文',context:'saved context',chunkSize:70000,template:'[item]Demo',fillRecall:false,approvedEndpoint:'',approvedModel:'',settingsVersion:0,modelContext:0};
+let calls=[],secrets=[];
+w.arguments=[{config:{...saved},getSettings:()=>saved,settingsOnly:true,secret:async()=>({key:'test-key',remembered:true}),saveSettings:cfg=>{saved={...cfg}},storeSecret:async(...arg)=>secrets.push(arg),clearSecret:async()=>{}}];
+w.confirm=()=>{throw Error('unexpected modal')};
+w.fetch=async(url,options)=>{
+ calls.push({url,method:options.method,headers:options.headers,body:options.body});
+ if(options.method==='GET')return {ok:true,json:async()=>({data:[{id:'old',context_window:100000},{id:'new-model',context_window:200000}]})};
+ return {ok:true,json:async()=>({choices:[{message:{content:'OK'}}]})};
+};
+w.eval(fs.readFileSync(path.join(dir,'core.js'),'utf8'));w.eval(fs.readFileSync(path.join(dir,'workbench.js'),'utf8'));
+const wait=async(cond)=>{for(let i=0;i<100;i++){if(cond())return;await new Promise(r=>setTimeout(r,10));}throw Error('timeout: '+$('globalStatus').textContent);};
+(async()=>{
+ await wait(()=>$('key').value==='test-key');
+ assert.equal($('settingsPanel').hidden,false);assert.equal($('reading').hidden,true);
+ assert.equal($('approved').checked,false);
+ $('modelPicker').click();await wait(()=>$('modelChoices').querySelectorAll('button').length===2);
+ assert.equal(calls.length,1);assert.equal(calls[0].method,'GET');assert.equal(calls[0].url,'https://example.com/v1/models');assert.equal(calls[0].body,undefined);assert.equal(calls[0].headers.Authorization,'Bearer test-key');
+ [...$('modelChoices').querySelectorAll('button')].find(b=>b.textContent==='new-model').click();
+ assert.equal($('model').value,'new-model');assert.equal($('modelMenu').hidden,true);assert.match($('modelPicker').textContent,/new-model/);
+ $('approved').checked=true;$('saveCfg').click();await wait(()=>saved.approvedModel==='new-model');
+ assert.equal(saved.approvedEndpoint,saved.endpoint);assert.equal(saved.modelContext,200000);assert.equal(saved.context,'saved context');assert.equal(secrets.length,1);
+ $('testCfg').click();await wait(()=>$('globalStatus').textContent.includes('连接测试成功'));
+ assert.equal(JSON.parse(calls.at(-1).body).messages[0].content,'Reply OK.');
+ $('manualModel').click();assert.equal($('model').hidden,false);
+ $('model').value='other-model';$('model').dispatchEvent(new w.Event('input'));assert.equal($('approved').checked,false);
+ $('saveCfg').click();await wait(()=>saved.model==='other-model');assert.equal(saved.approvedEndpoint,'');assert.equal(saved.approvedModel,'');
+ console.log('PASS: global-only settings, model GET list, explicit approval scoped to endpoint + model, manual fallback, no paper sent by test.');
+ dom.window.close();
+})().catch(e=>{console.error(e);dom.window.close();process.exitCode=1});

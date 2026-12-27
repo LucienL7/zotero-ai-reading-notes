@@ -1,0 +1,26 @@
+:root { color-scheme: light dark; }
+#app { font: 14px/1.6 system-ui,sans-serif; color: CanvasText; background: Canvas; padding: 22px; box-sizing: border-box; height:100vh; overflow-y: auto; min-height:0; flex:1; }
+header { margin-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); }
+.eyebrow {font-size:11px;letter-spacing:2px;font-weight:bold;color:#36867e;}
+h1{font-size:26px;margin:5px 0;} h2{font-size:16px;margin:0 0 12px;} p{margin:6px 0 12px;} .panel{border:1px solid color-mix(in srgb,CanvasText 18%,transparent);border-radius:10px;padding:16px;margin:12px 0;}
+label{display:block;font-weight:600;margin:10px 0;} input[type=url], input[type=text], input[type=password], input[type=number], textarea, select{display:block;box-sizing:border-box;width:100%;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:6px;padding:7px 9px;margin-top:4px;background:Field;color:FieldText;font:inherit;font-weight:normal;}
+textarea{resize:vertical;min-height:50px;} button{padding:6px 12px;border-radius:6px;border:1px solid color-mix(in srgb,CanvasText 25%,transparent);font:inherit;background:ButtonFace;color:ButtonText;cursor:pointer;white-space:nowrap;} button:disabled{opacity:.5;cursor:default;} button.primary{background:#266c65;color:white;border-color:#266c65;}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;} .row select{flex:1;min-width:180px;} .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .check{font-weight:400;display:flex;align-items:center;gap:6px;} .muted{font-size:12px;opacity:.8;} .fields{max-height:150px;overflow:auto;font-size:12px;margin-top:8px;} .field{margin:4px 0;} .draft{border-top:1px solid color-mix(in srgb,CanvasText 16%,transparent);padding:8px 0;} .draft textarea{min-height:90px;}
+#globalStatus{white-space:pre-wrap;position:sticky;bottom:0;background:Canvas;font-size:13px;} .error{color:#cc5959;} [hidden]{display:none !important;}
+
+/* An in-window radio list avoids the native HTML select popup in Zotero's XUL window. */
+.template-picker{margin:12px 0 6px;padding:0;border:0;min-width:0;}
+.template-picker legend{padding:0;margin:0 0 6px;font-weight:600;}
+.template-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:240px;overflow-y:auto;overflow-x:hidden;padding:2px;min-width:0;}
+.template-choice{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;min-width:0;box-sizing:border-box;text-align:left;gap:10px;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,CanvasText 26%,transparent);border-radius:6px;background:Field;color:FieldText;font-weight:400;cursor:pointer;}
+.template-choice input[type=radio]{display:inline-block;box-sizing:border-box;width:16px;height:16px;min-width:16px;max-width:16px;padding:0;margin:0;accent-color:#266c65;justify-self:start;}
+.template-choice span{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left;}
+.template-choice:has(input:checked){border-color:#36867e;background:color-mix(in srgb,#36867e 15%,Field);font-weight:600;}
+.template-choice:focus-within{outline:2px solid Highlight;outline-offset:1px;}
+.template-picker:disabled .template-choice{opacity:.6;cursor:default;}
+.template-actions{margin-bottom:8px;}
+
+.model-menu{border:1px solid color-mix(in srgb,CanvasText 26%,transparent);border-radius:6px;padding:8px;margin-top:6px;background:Field;color:FieldText;}
+#modelChoices{display:grid;gap:4px;max-height:200px;overflow:auto;margin:6px 0;grid-template-columns:minmax(0,1fr);}
+#modelChoices button{white-space:normal;overflow-wrap:anywhere;text-align:left;}
+#modelPicker{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;text-align:left;}

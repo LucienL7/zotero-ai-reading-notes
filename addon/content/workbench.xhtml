@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml" id="ai-reading-notes-window" title="AI 阅读笔记" orient="vertical" persist="width height screenX screenY">
+  <html:link rel="stylesheet" href="chrome://aireadingnotes/content/workbench.css"/>
+  <script src="chrome://aireadingnotes/content/core.js"/>
+  <script src="chrome://aireadingnotes/content/workbench.js"/>
+  <html:div id="app">
+    <html:header><html:div class="eyebrow">BETTER NOTES · AI READING</html:div><html:h1>AI 阅读笔记</html:h1><html:p id="paper">在 Zotero 内完成文献阅读笔记。</html:p></html:header>
+    <html:section class="panel" id="reading">
+      <html:h2>01 · 文献与模板</html:h2>
+      <html:label>PDF 附件<html:select id="attachment"/></html:label>
+      <html:fieldset id="template" class="template-picker">
+        <html:legend>Better Notes 模板</html:legend>
+        <html:div class="template-choices" id="templateChoices"/>
+      </html:fieldset>
+      <html:div class="row template-actions"><html:button id="refresh" type="button">刷新模板</html:button><html:span class="muted">直接点击模板名称选择</html:span></html:div>
+      <html:label class="check"><html:input id="fillRecall" type="checkbox"/> 精读模板中如有 Active Recall，也由 AI 填写（默认保留给自己回忆）</html:label>
+      <html:button id="inspect" type="button">识别当前模板</html:button>
+      <html:div id="fields" class="fields"/>
+    </html:section>
+    <html:section class="panel" id="settingsPanel" hidden="hidden">
+      <html:h2>全局 · AI 服务设置</html:h2>
+      <html:label>API 地址（OpenAI-compatible Chat Completions）<html:input id="endpoint" type="url" placeholder="https://api.openai.com/v1"/></html:label>
+      <html:label>API Key（本地模型可留空）<html:input id="key" type="password" autocomplete="off"/></html:label>
+      <html:div class="row"><html:label class="check"><html:input id="remember" type="checkbox"/> 使用系统登录管理器记住密钥</html:label><html:button id="clearKey" type="button">清除已存密钥</html:button></html:div>
+      <html:label>模型（从 API 获取或手动输入）</html:label>
+      <html:div class="row"><html:button id="modelPicker" type="button" aria-expanded="false">选择模型 ▾</html:button><html:button id="manualModel" type="button">手动输入</html:button></html:div>
+      <html:div id="modelMenu" class="model-menu" hidden="hidden"><html:input id="modelSearch" type="text" placeholder="搜索模型"/><html:div id="modelChoices"/><html:button id="refreshModels" type="button">刷新模型列表</html:button></html:div>
+      <html:input id="model" type="text" placeholder="填写服务商提供的模型 ID" hidden="hidden"/>
+      <html:p id="modelInfo" class="muted"/>
+      <html:div class="two">
+        <html:label>笔记语言<html:input id="language" type="text" placeholder="简体中文"/></html:label>
+        <html:label>全文直读上限（字符；超出才分段）<html:input id="chunkSize" type="number" min="4000" max="100000" step="1000"/></html:label>
+      </html:div>
+      <html:label>我的研究背景（可选，仅为研究关联小节提供背景；填写后会传给模型）<html:textarea id="context" rows="3" placeholder="研究体系、关心的问题、拟采用的方法"/></html:label>
+      <html:p class="muted">获取模型列表时仅发送 API 凭据，不发送文献。点击测试仅发送测试消息。点击生成将向所设置的 AI 服务发送选中文献的 PDF 提取文本、模板字段提示、标题及确认使用的研究背景；服务可能计费或保留输入。插件不上传 PDF 文件，不发送其他文献笔记，不与 Obsidian 联动。请仅处理允许发送到该服务的文献。</html:p>
+      <html:label class="check"><html:input id="approved" type="checkbox"/> 我已了解并同意，今后主动点击生成时使用此 API 地址及模型，不再逐篇弹窗询问。</html:label>
+      <html:div class="row"><html:button id="saveCfg" class="primary" type="button">保存设置</html:button><html:button id="testCfg" type="button">测试连接</html:button><html:button id="closeSettings" type="button">关闭</html:button></html:div>
+    </html:section>
+    <html:section id="generation" class="panel">
+      <html:h2>02 · 生成与预览</html:h2>
+      <html:div class="row"><html:span id="configSummary" class="muted"/><html:button id="openSettings" type="button">全局设置</html:button></html:div>
+      <html:label id="backgroundRow" class="check"><html:input id="confirmBackground" type="checkbox"/> 确认研究背景保持一致（勾选后使用已保存背景）</html:label>
+      <html:div class="row"><html:button id="generate" class="primary" type="button">生成 AI 笔记</html:button><html:button id="cancel" type="button" disabled="disabled">取消生成</html:button></html:div>
+      <html:p id="status" class="muted" role="status" aria-live="polite"/>
+      <html:div id="preview"/>
+      <html:button id="saveNote" class="primary" type="button" disabled="disabled">保存为文献下的新子笔记</html:button>
+    </html:section>
+    <html:div id="globalStatus" role="status" aria-live="polite"/>
+  </html:div>
+</window>
