@@ -38,3 +38,14 @@ Node 24、Python 3.13 下使用锁文件安装，四组模拟测试通过，npm 
 2. 私有测试使用项目根目录的 XPI，保留无效占位更新域名。python release.py 仅生成 dist 下的正式 XPI 和 updates.json，按 [Zotero 规范](https://www.zotero.org/support/dev/zotero_7_for_developers#update_manifests) 保留插件 ID、版本范围及 SHA-256；正式包检查更新时会联系 GitHub。
 3. 完成许可和实机检查、合并并另行确认公开后，在干净的 main 上用已登录的 GitHub CLI 运行 python release.py --draft。它会重新测试并创建草稿，私有仓库会被拒绝。脚本不会修改可见性或发布草稿。
 4. 检查草稿附件、版本说明、源代码和许可证。正式发布并标记为 Latest 后验证 releases/latest/download/updates.json 及其中的版本化 XPI 可匿名下载，校验哈希。勿将无清单的版本标记为 Latest。占位地址版须手动安装一次正式包。回退时保留旧附件，以更高版本号发布修复。
+
+## GitHub Releases 发布说明草稿
+
+每次发布时在对应版本的 GitHub Release 中记录新增功能、修复和必要的升级步骤。README 的安装部分只保留当前操作步骤。
+
+- **1.1.1** 编辑 API 地址时立即清空旧密钥输入框并重置授权选项。安装包附带 AGPL-3.0-only 许可全文。使用占位更新地址的测试版需要手动安装一次正式包。
+- **1.1.0** 设置移至独立窗口，支持模型列表和按服务地址、模型确认授权。改用无序列表，来源说明移至 Meta Data 后，减少生成请求次数。
+- **1.0.4** 修复模板单选框挤压名称的问题。
+- **1.0.3** 为条目右键菜单和工具菜单添加图标。
+- **1.0.2** 改进逐行要点格式及模板选择界面。
+- **1.0.1** 补齐安装清单要求的 HTTPS 更新地址。
