@@ -6,6 +6,14 @@ Licensed under [AGPL-3.0-only](LICENSE), version 3 only.
 
 Create a child note from a Zotero attachment using your current Better Notes item template. This independent extension requires a compatible Chat Completions service. API usage may incur charges.
 
+## Before you use AI-generated notes
+
+**Use the notes to guide your reading. Rely on the original paper when interpreting or citing it.**
+
+The plugin extracts PDF text, organizes template prompts and inserts the responses into your note. Your chosen AI model generates the summaries, interpretations and evaluations. Their quality depends on the model, the extracted text, the prompts and the available context. The plugin does not independently verify each claim.
+
+Even a convincing answer can omit study conditions, misread data or present an inference as the authors’ conclusion. This version reads extractable text and captions but cannot interpret images directly. **Read the relevant passages and inspect the original figures and tables before relying on a claim, method, number or quotation.**
+
 ## First note
 
 1. Use a separate Zotero 11 test profile. Enable Better Notes and verify that an `[Item]` template works. The integration expects getTemplateKeys, getTemplateText and runItemTemplate.
